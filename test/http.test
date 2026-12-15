@@ -192,6 +192,17 @@ test http_post-1.3 {http_post resp_code_err} \
         return "[dict get $response code]"
     } -result {401}
 
+test qc::http_post-1.4 \
+    {Send an Accept-Encoding header with -accept_encoding all} \
+    -constraints [list httpbin_running] \
+    -body {
+        set response [qc::http_post -noproxy -timeout 5 -accept_encoding all http://localhost:8081/post]
+        set body [::json::json2dict $response]
+        set accept_encoding [string trim [dict get $body headers Accept-Encoding]]
+        return [expr {$accept_encoding ne "" && $accept_encoding ne "all"}]
+    } \
+    -result 1
+
 test qc::http_delete-1 \
     {Return 1 for a successful DELETE without response options} \
     -constraints [list httpbin_running] \

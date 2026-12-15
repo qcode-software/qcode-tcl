@@ -83,6 +83,7 @@ proc qc::http_post {args} {
         -content-type ? \
         -soapaction ? \
         -accept ? \
+        -accept_encoding ? \
         -authorization ? \
         -headers {} \
         -data ? \
@@ -147,6 +148,10 @@ proc qc::http_post {args} {
 
     if { [info exists filename] } {
         lappend curl_args -file $filename
+    }
+
+    if { [info exists accept_encoding] } {
+        lappend curl_args -encoding $accept_encoding
     }
 
     dict2vars [qc::http_curl {*}$curl_args] return_headers html responsecode curlErrorNumber
