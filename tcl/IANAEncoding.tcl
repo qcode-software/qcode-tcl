@@ -8,7 +8,7 @@ namespace eval qc {
 #----------------------------------------------------------------------------
 
 proc qc::IANAEncoding2TclEncoding {IANAName} {
-    
+    #| Return the Tcl encoding name corresponding to an IANA encoding name.
     switch [string tolower $IANAName] {
         "iso-ir-6" -
         "ansi_x3.4-1968" -

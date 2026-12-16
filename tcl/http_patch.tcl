@@ -2,6 +2,7 @@ namespace eval qc {
 }
 
 proc qc::http_patch {args} {
+    #| Perform an HTTP PATCH.
     # usage http_patch \
     #   ?-valid_response_codes 200? \
     #   ?-header 0? \

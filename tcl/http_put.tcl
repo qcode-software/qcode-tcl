@@ -2,6 +2,7 @@ namespace eval qc {
 }
 
 proc qc::http_put {args} {
+    #| Perform an HTTP PUT.
     # usage http_put \
     #   ?-valid_response_codes 200? \
     #   ?-header 0? \
